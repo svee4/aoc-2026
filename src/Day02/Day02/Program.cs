@@ -1,6 +1,5 @@
 ﻿
 using System.Runtime.InteropServices;
-using System.Runtime.Intrinsics.Arm;
 
 var program = File.ReadAllText("input.txt");
 //program = "obbvb"; // OK
@@ -20,7 +19,7 @@ var pattern = "roygbv".AsSpan();
     int position = 0;
     int distanceTraveled = 0;
 
-    foreach (var instruction in program.ToCharArray().AsSpan())
+    foreach (var instruction in program)
     {
         // find the next instance of instruction in pattern starting from index
         bool found = false;
@@ -78,12 +77,15 @@ var pattern = "roygbv".AsSpan();
     int distanceTraveled = 0;
 
     var newProgram = new char[program.Length];
+
+    // always start from r
     newProgram[0] = 'r';
     pool['r']--;
 
     foreach (var (index, instruction) in newProgram.Index())
     {
         if (index == newProgram.Length - 1) break;
+
         // find the further instruction from the current one
         // first check if theres any current ones left
         // if not, walk backwards to find the first one left
@@ -94,6 +96,7 @@ var pattern = "roygbv".AsSpan();
 
         while (true)
         {
+            // i write a lot of bugs
             bail--;
             if (bail < 0)
             {
