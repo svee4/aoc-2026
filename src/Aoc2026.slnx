@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Day01/">
+    <Project Path="Day01/Day01/Day01.csproj" />
+  </Folder>
+  <Folder Name="/Day02/">
+    <Project Path="Day02/Day02/Day02.csproj" />
+  </Folder>
+</Solution>
